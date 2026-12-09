@@ -1,0 +1,23 @@
+# Cabeçalhos de segurança do site (formato _headers: Netlify e Cloudflare Pages).
+# Em Vercel, Nginx, Apache etc., aplique os mesmos pares nome/valor na configuração do servidor.
+#
+# ANTES DE PUBLICAR:
+# 1) Quando configurar SITE.formEndpoint, troque connect-src 'none' pela ORIGEM do serviço
+#    de formulário (ex.: connect-src https://formspree.io). Sem isso o navegador bloqueia o envio.
+# 2) Na primeira publicação, use o nome Content-Security-Policy-Report-Only no lugar de
+#    Content-Security-Policy, abra o site com o console aberto e, se não houver avisos
+#    "Refused to ...", volte para Content-Security-Policy.
+# 3) script-src está restrito a 'self': todo o JavaScript vive em js/*.js. Não adicione <script> inline
+#    nem scripts de terceiros sem ajustar esta política.
+# 4) Publique este arquivo na raiz do site, junto com index.html, css/, js/ e assets/.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  # Ative o HSTS SOMENTE depois de confirmar que o domínio abre em HTTPS sem erros
+  # (comece com max-age curto, ex.: 300, e aumente depois). Remova o "#" da linha abaixo:
+  # Strict-Transport-Security: max-age=31536000; includeSubDomains
