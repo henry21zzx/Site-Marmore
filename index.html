@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nome da Empresa | Mármores, granitos e pedras naturais</title>
-<meta name="description" content="Mármores, granitos, quartzitos e superfícies industrializadas selecionados para cozinhas, banheiros e projetos sob medida. Fale conosco pelo WhatsApp.">
-<meta property="og:title" content="Nome da Empresa | Mármores e pedras naturais">
+<title>Bentogran Stones | Blocos e chapas de mármore em Cachoeiro de Itapemirim (ES)</title>
+<meta name="description" content="Bentogran Stones: venda de blocos e chapas de mármore em Cachoeiro de Itapemirim, ES. Fale conosco pelo WhatsApp.">
+<meta property="og:title" content="Bentogran Stones | Blocos e chapas de mármore">
 <meta property="og:description" content="Beleza natural, sofisticação e qualidade em cada detalhe.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
@@ -41,7 +41,7 @@
 
 <section id="produtos"><div class="wrap">
  <div class="rv"><span class="eyebrow">Produtos</span><h2>Materiais para cada projeto.</h2>
- <p class="lead">Conheça alguns dos materiais disponíveis. Fale conosco para ver amostras, cores e acabamentos.</p></div>
+ <p class="lead">Conheça alguns dos nossos materiais, vendidos em blocos e chapas. Fale conosco para mais informações.</p></div>
  <div class="filters" id="flt" role="group" aria-label="Filtrar por categoria"></div>
  <div class="grid" id="grid"></div></div></section>
 
@@ -58,8 +58,8 @@
  <div class="rv"><span class="eyebrow">Contato</span><h2>Vamos conversar sobre o seu projeto.</h2>
  <p class="lead">Envie uma mensagem ou chame no WhatsApp.</p>
  <div class="info" style="margin-top:32px">
-  <div><b>WhatsApp</b><span data-c="waLabel"></span></div><div><b>Telefone</b><span data-c="phone"></span></div>
-  <div><b>E-mail</b><span data-c="email"></span></div><div><b>Endereço</b><span data-c="address"></span></div></div></div>
+  <div><b>WhatsApp</b><div id="wa-list"></div></div><div><b>Telefone</b><span data-c="phone"></span></div>
+  <div data-opt="email"><b>E-mail</b><span data-c="email"></span></div><div><b>Endereço</b><span data-c="address"></span></div></div></div>
  <form id="form" novalidate class="rv">
   <div class="f"><label for="n">Nome</label><input id="n" name="nome" autocomplete="name" required><span class="err" id="e-n"></span></div>
   <div class="f"><label for="t">Telefone / WhatsApp</label><input id="t" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required><span class="err" id="e-t"></span></div>
@@ -75,21 +75,21 @@
 <section id="privacidade"><div class="wrap"><h2>Política de Privacidade</h2>
 <p>Este aviso explica como os dados enviados pelo formulário de contato são tratados, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
 <ul style="margin-top:14px">
-<li><b>Controlador:</b> <span data-c="name"></span> [razão social e CNPJ].</li>
+<li><b>Controlador:</b> <span data-c="legalName"></span> (nome fantasia: <span data-c="name"></span>), CNPJ <span data-c="cnpj"></span>, com sede em <span data-c="address"></span>.</li>
 <li><b>Dados coletados:</b> nome, telefone/WhatsApp, e-mail, assunto e mensagem, informados voluntariamente por você.</li>
 <li><b>Finalidade:</b> responder ao seu contato e fornecer informações ou orçamentos sobre produtos e serviços.</li>
 <li><b>Base legal:</b> consentimento, que você pode revogar a qualquer momento.</li>
 <li><b>Compartilhamento:</b> [indicar o serviço que recebe as mensagens do formulário]. Não vendemos dados pessoais.</li>
 <li><b>Retenção:</b> [indicar o prazo de guarda das mensagens].</li>
-<li><b>Seus direitos:</b> acesso, correção, eliminação, portabilidade e revogação do consentimento, entre outros previstos no art. 18 da LGPD, solicitados pelo e-mail <span data-c="email"></span>. Encarregado: [nome e contato].</li>
+<li><b>Seus direitos:</b> acesso, correção, eliminação, portabilidade e revogação do consentimento, entre outros previstos no art. 18 da LGPD, solicitados pelos contatos desta página<span data-opt="email"> ou pelo e-mail <span data-c="email"></span></span>. Encarregado: [nome e contato].</li>
 <li><b>Terceiros:</b> ao clicar nos botões de WhatsApp, a conversa passa a seguir os termos do WhatsApp. As fontes do site são carregadas dos servidores do Google. Este site não usa ferramentas de análise ou publicidade.</li>
 <li><b>Última atualização:</b> [data].</li></ul></div></section>
 <footer><div class="wrap"><div class="fg">
  <div><a class="brand" href="#inicio" data-c="name"></a><p class="lead" style="font-size:.9rem" data-c="short"></p></div>
  <div><h4>Navegação</h4><ul id="fnav"></ul></div>
- <div><h4>Contato</h4><ul><li><a data-wa href="#" target="_blank" rel="noopener" data-c="waLabel"></a></li><li><span data-c="phone"></span></li><li><span data-c="email"></span></li><li><span data-c="address"></span></li></ul></div>
- <div><h4>Redes</h4><ul><li><a data-ig href="#" target="_blank" rel="noopener">Instagram</a></li></ul></div></div>
- <p class="copy">© <span id="yr"></span> <span data-c="name"></span>. Todos os direitos reservados. · <a href="#privacidade">Política de Privacidade</a></p></div></footer>
+ <div><h4>Contato</h4><ul><li><a data-wa href="#" target="_blank" rel="noopener" data-c="waLabel"></a></li><li><span data-c="phone"></span></li><li data-opt="email"><span data-c="email"></span></li><li><span data-c="address"></span></li></ul></div>
+ <div data-opt="instagram"><h4>Redes</h4><ul><li><a data-ig href="#" target="_blank" rel="noopener">Instagram</a></li></ul></div></div>
+ <p class="copy">© <span id="yr"></span> <span data-c="legalName"></span> · CNPJ <span data-c="cnpj"></span>. Todos os direitos reservados. · <a href="#privacidade">Política de Privacidade</a></p></div></footer>
 <a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script src="js/config.js" defer></script>

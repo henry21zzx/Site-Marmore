@@ -7,15 +7,16 @@ function marble(b,v,s,w){w=w||.012;
 function hx(h){return [1,3,5].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3))}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const wa=txt=>`https://wa.me/${String(SITE.whatsapp).replace(/\D/g,"")}?text=${encodeURIComponent(txt||SITE.waMessage)}`;
+const wa=(txt,num=SITE.whatsapp)=>`https://wa.me/${String(num).replace(/\D/g,"")}?text=${encodeURIComponent(txt||SITE.waMessage)}`;
 
 /* ===== montagem ===== */
 $$("[data-c]").forEach(e=>e.textContent=SITE[e.dataset.c]);
 $$("[data-wa]").forEach(e=>e.href=wa());
+if(!SITE.email)$$("[data-opt=email]").forEach(e=>e.remove());if(!SITE.instagram){$$("[data-opt=instagram]").forEach(e=>e.remove());$(".fg").classList.add("fg3")}
 $$("[data-ig]").forEach(e=>e.href=/^https:\/\//i.test(SITE.instagram)?SITE.instagram:"#");
 /* telefone, e-mail e WhatsApp do bloco de contato viram links clicáveis */
 const lk=(sel,href,txt,ext)=>$$(sel+":not(a)").forEach(e=>{const a=document.createElement("a");a.href=href;a.textContent=txt;a.dataset.c=e.dataset.c;if(ext){a.target="_blank";a.rel="noopener"}e.replaceWith(a)});
-lk("[data-c=phone]","tel:+55"+SITE.phone.replace(/\D/g,""),SITE.phone);lk("[data-c=email]","mailto:"+encodeURIComponent(SITE.email).replace("%40","@"),SITE.email);lk("[data-c=waLabel]",wa(),SITE.waLabel,1);
+lk("[data-c=phone]","tel:+55"+SITE.phone.replace(/\D/g,""),SITE.phone);lk("[data-c=email]","mailto:"+encodeURIComponent(SITE.email).replace("%40","@"),SITE.email);$("#wa-list").innerHTML=SITE.waContacts.map(c=>`<div><a href="${wa(null,c.numero)}" target="_blank" rel="noopener">${esc(c.exibicao)}</a> - ${esc(c.nome)}</div>`).join("");
 $("#yr").textContent=new Date().getFullYear();
 $("#nav").innerHTML=NAV.map(([i,l])=>`<li><a href="#${i}" data-s="${i}">${l}</a></li>`).join("");
 $("#mnav").innerHTML=NAV.map(([i,l])=>`<a href="#${i}">${l}</a>`).join("");
@@ -29,8 +30,11 @@ $("#apps").innerHTML=APPS.map(([t,m])=>`<div class="app rv"><i style="background
 const cats=["Todos",...new Set(PRODUCTS.map(p=>p.c))];
 $("#flt").innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i==0}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 function render(cat){if(!PRODUCTS.some(p=>cat=="Todos"||p.c==cat)){$("#grid").innerHTML='<p class="lead">Nenhum produto nesta categoria no momento. Fale conosco pelo WhatsApp.</p>';return}
- $("#grid").innerHTML=PRODUCTS.filter(p=>cat=="Todos"||p.c==cat).map(p=>`<article class="card rv"><div class="ph" role="img" aria-label="Amostra de ${esc(p.n)}"><i style="background-image:${marble(...p.m)}"></i></div><div class="b"><small>${esc(p.c)}</small><h3>${esc(p.n)}</h3><div class="tags">${p.t.map(x=>`<span>${esc(x)}</span>`).join("")}</div><p>${esc(p.d)}</p><a class="btn ghost" target="_blank" rel="noopener" href="${wa(`Olá! Gostaria de mais informações sobre ${p.n} (${p.c}).`)}">Solicitar informações</a></div></article>`).join("");
+ $("#grid").innerHTML=PRODUCTS.filter(p=>cat=="Todos"||p.c==cat).map(p=>`<article class="card rv"><div class="ph"><img src="${esc(encodeURI(IMAGEM_PRODUTO.pasta+p.img))}" alt="Amostra de ${esc(p.n)}" width="${IMAGEM_PRODUTO.largura}" height="${IMAGEM_PRODUTO.altura}" loading="lazy" decoding="async" data-i="${PRODUCTS.indexOf(p)}"></div><div class="b"><small>${esc(p.c)}</small><h3>${esc(p.n)}</h3><div class="tags">${p.t.map(x=>`<span>${esc(x)}</span>`).join("")}</div><p>${esc(p.d)}</p><a class="btn ghost" target="_blank" rel="noopener" href="${wa(`Olá! Gostaria de mais informações sobre ${p.n} (${p.c}).`)}">Solicitar informações</a></div></article>`).join("");
  observe()}
+/* proporção dos cards vem do padrão central; foto ausente ou quebrada vira a textura de reserva */
+document.documentElement.style.setProperty("--prod-ratio",IMAGEM_PRODUTO.largura+"/"+IMAGEM_PRODUTO.altura);
+$("#grid").addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG")return;const p=PRODUCTS[im.dataset.i],f=document.createElement("i");f.style.backgroundImage=marble(...p.m);im.parentNode.setAttribute("role","img");im.parentNode.setAttribute("aria-label","Amostra de "+p.n);im.replaceWith(f)},true);
 $("#flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$("#flt button").forEach(x=>x.setAttribute("aria-pressed",x==b));render(b.dataset.cat)});
 
 /* revelar ao rolar */
